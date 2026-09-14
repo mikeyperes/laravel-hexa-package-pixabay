@@ -94,8 +94,32 @@ final class PixabayServiceTest extends TestCase
         $this->assertSame('pixabay', $photo['source']);
         $this->assertSame($photo['source_url'], $photo['pixabay_url']);
         $this->assertSame('https://cdn.pixabay.com/preview.jpg', $photo['url_thumb']);
-        $this->assertSame('City skyline', $photo['alt']);
+        $this->assertSame('city, skyline', $photo['alt']);
         $this->assertSame('https://pixabay.com/users/Photo%20User-7/', $photo['photographer_url']);
+    }
+
+    public function test_photo_description_uses_provider_evidence_never_search_intent(): void
+    {
+        $requests = [];
+        $service = $this->service($requests, new OutboundHttpResponse(200, [], '{}'));
+        $response = new OutboundHttpResponse(200, [], json_encode([
+            'hits' => [
+                ['id' => 1, 'tags' => 'laptop, office, hand, writing'],
+                ['id' => 2, 'tags' => ''],
+                ['id' => 3],
+            ],
+        ], JSON_THROW_ON_ERROR));
+
+        $result = $service->parseSearchResponse($response, 'women leaders networking event');
+
+        $this->assertTrue($result['success']);
+        $this->assertSame(
+            ['laptop, office, hand, writing', '', ''],
+            array_column($result['data']['photos'], 'alt'),
+        );
+        $this->assertStringNotContainsString('women leaders', json_encode($result, JSON_THROW_ON_ERROR));
+        $this->assertSame([], $requests);
+        Http::assertNothingSent();
     }
 
     public function test_redirect_and_transport_failures_do_not_leak_credentials_or_provider_detail(): void

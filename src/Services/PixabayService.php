@@ -139,7 +139,6 @@ class PixabayService
             return $this->failedSearch('Pixabay returned an invalid response.');
         }
 
-        $query = $this->normalizeQuery($query);
         $photos = [];
         foreach ($payload['hits'] as $photo) {
             if (! is_array($photo)) {
@@ -164,7 +163,8 @@ class PixabayService
                 'download_url' => $largeUrl ?: $webUrl,
                 'source_url' => $sourceUrl,
                 'pixabay_url' => $sourceUrl,
-                'alt' => $query !== '' ? $query : $this->stringValue($photo['tags'] ?? null),
+                // Search intent is not evidence of what a returned image depicts.
+                'alt' => $this->stringValue($photo['tags'] ?? null),
                 'photographer' => $user,
                 'photographer_url' => $user !== '' && $userId > 0
                     ? 'https://pixabay.com/users/'.rawurlencode($user).'-'.$userId.'/'
