@@ -2,7 +2,6 @@
 
 namespace hexa_package_pixabay\Services;
 
-use hexa_core\Models\Setting;
 use hexa_core\Security\Http\OutboundHttpException;
 use hexa_core\Security\Http\OutboundHttpResponse;
 use hexa_core\Security\Http\SafeOutboundHttpClient;
@@ -187,7 +186,7 @@ class PixabayService
 
     private function getApiKey(): ?string
     {
-        return Setting::getValue('pixabay_api_key');
+        return app(\hexa_core\Services\CredentialService::class)->get('pixabay', 'api_key');
     }
 
     /**

@@ -125,14 +125,10 @@ function pixabayRaw() {
         apiKeyMasked: 'Loading...',
 
         init() {
-            const key = @json(\hexa_core\Models\Setting::getValue('pixabay_api_key', ''));
-            if (key && key.length > 0) {
-                this.apiKeyConfigured = true;
-                this.apiKeyMasked = key.substring(0, 4) + '••••••••' + key.substring(key.length - 4);
-            } else {
-                this.apiKeyConfigured = false;
-                this.apiKeyMasked = 'Not set';
-            }
+            // Only the masked value reaches the browser.
+            const masked = @json(app(\hexa_core\Services\CredentialService::class)->getMasked('pixabay', 'api_key'));
+            this.apiKeyConfigured = masked !== '';
+            this.apiKeyMasked = masked || 'Not set';
         },
 
         async searchPhotos() {
