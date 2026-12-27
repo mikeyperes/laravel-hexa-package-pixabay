@@ -2,7 +2,7 @@
 
 The connection to Pixabay, the outside service that gives us stock photos.
 
-- `pixabay.com`: the service's own address; only this package sends requests to it.
+- `'https://pixabay.com/api/'`: the address its requests go to; only this package sends them.
 
 ## How to call it
 
