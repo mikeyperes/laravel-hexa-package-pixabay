@@ -1,6 +1,7 @@
 {
     "name": "hexawebsystems/laravel-hexa-package-pixabay",
     "description": "Pixabay — stock photo and video API integration for media search, download, and content sourcing.",
+    "version": "2.0.9",
     "type": "library",
     "license": "proprietary",
     "require": {

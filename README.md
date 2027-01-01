@@ -8,7 +8,7 @@ Searches Pixabay for stock photos and returns every photo in the same set of fie
 - Package slug: `pixabay`
 - Composer name: `hexawebsystems/laravel-hexa-package-pixabay`
 - PHP namespace: `hexa_package_pixabay`
-- Version: `2.0.8`
+- Version: `2.0.9`
 - Installed on: Publish
 
 ## Required packages and tools
